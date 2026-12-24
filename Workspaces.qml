@@ -17,6 +17,8 @@ Item {
             model: [...new Set([...persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
 
             Rectangle {
+                required property int modelData
+
                 property var workspace: Hyprland.workspaces.values.find(w => w.id === modelData)
                 property bool empty: !workspace || workspace.toplevels.values.length === 0
 

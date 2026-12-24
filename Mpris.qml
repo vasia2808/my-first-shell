@@ -1,0 +1,105 @@
+import QtQuick
+import QtQuick.Layouts
+import Quickshell.Io
+import Quickshell.Services.Mpris
+
+Rectangle {
+    readonly property var icons: ({
+        [MprisPlaybackState.Playing]: "",
+        [MprisPlaybackState.Paused]: "",
+        [MprisPlaybackState.Stopped]: ""
+    })
+
+    readonly property int maxLength: 57
+
+    property MprisPlayer activePlayer: [...Mpris.players.values].reverse()[0] ?? null
+
+    implicitWidth: content.implicitWidth + Theme.padding * 2
+    color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
+    radius: Theme.borderRadius
+    visible: activePlayer !== null
+
+    RowLayout {
+        id: content
+        anchors.centerIn: parent
+        spacing: 0
+
+        Text {
+            text: `${icons[activePlayer?.playbackState]} `
+            color: Theme.accent
+
+            font {
+                family: Theme.fontFamily
+                pixelSize: Theme.fontSize
+            }
+        }
+
+        Text {
+            text: {
+                let title = activePlayer?.trackTitle ?? ""
+
+                if (title.length > maxLength) {
+                    title = `${title.slice(0, maxLength - 1)}…`
+                }
+
+                return title
+            }
+
+            color: Theme.foreground
+
+            font {
+                family: Theme.fontFamily
+                pixelSize: Theme.fontSize
+            }
+        }
+    }
+
+    MouseArea {
+        id: mouseArea
+        anchors.fill: parent
+        hoverEnabled: true
+        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.ForwardButton | Qt.BackButton
+
+        onClicked: (mouse) => {
+            switch (mouse.button) {
+                case Qt.LeftButton:
+                    if (activePlayer.canTogglePlaying) {
+                        activePlayer.togglePlaying()
+                    }
+
+                    break
+
+                case Qt.RightButton:
+                    rmpc.startDetached()
+                    break
+
+                case Qt.ForwardButton:
+                    if (activePlayer.canGoNext) {
+                        activePlayer.next()
+                    }
+
+                    break
+
+                case Qt.BackButton:
+                    if (activePlayer.canGoPrevious) {
+                        activePlayer.previous()
+                    }
+
+                    break
+            }
+        }
+
+        onWheel: wheel => {
+            if (wheel.angleDelta.y > 0 && activePlayer.canGoNext)
+                activePlayer.next()
+            else if (wheel.angleDelta.y < 0 && activePlayer.canGoPrevious)
+                activePlayer.previous()
+        }
+    }
+
+    Process {
+        id: rmpc
+        command: ["bash", "-c", "pkill rmpc || alacritty -e rmpc"]
+    }
+}
+

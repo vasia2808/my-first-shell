@@ -12,7 +12,7 @@ Singleton {
     readonly property color emptyWorkspace: Qt.alpha(foreground, 0.55)
 
     readonly property string fontFamily: "JetBrainsMono Nerd Font Propo"
-    readonly property int fontSize: 16
+    readonly property int fontSize: 15
 
     readonly property int padding: 9
     readonly property int borderRadius: 3

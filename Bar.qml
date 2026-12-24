@@ -5,7 +5,7 @@ Variants {
     model: Quickshell.screens
 
     PanelWindow {
-        required property var modelData
+        required property ShellScreen modelData
         screen: modelData
 
         anchors {
@@ -38,14 +38,12 @@ Variants {
             }
         }
 
-        RowLayout {
+        Mpris {
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: parent.top
                 bottom: parent.bottom
             }
-
-            spacing: 0
         }
 
         RowLayout {
