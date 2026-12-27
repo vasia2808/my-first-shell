@@ -30,6 +30,40 @@ Item {
         }
     ]
 
+    component ModuleButton: Rectangle {
+        id: button
+
+        required property Module moduleData
+
+        Layout.preferredWidth: icon.implicitWidth + modulePadding * 2
+        Layout.fillHeight: true
+
+        color: mouseAreaHidden.containsMouse ? Theme.hoverBackground : "transparent"
+        radius: Theme.borderRadius
+
+        Text {
+            id: icon
+            anchors.centerIn: parent
+            text: moduleData.icon
+            color: Theme.accent
+
+            font {
+                family: Theme.fontFamily
+                pixelSize: Theme.fontSize
+            }
+        }
+
+        MouseArea {
+            id: mouseAreaHidden
+            anchors.fill: parent
+            hoverEnabled: true
+
+            onPressed: {
+                Quickshell.execDetached(["bash", "-c", moduleData.command])
+            }
+        }
+    }
+
     readonly property int modulePadding: 5
 
     implicitWidth: content.implicitWidth + (Theme.padding - modulePadding) * 2
@@ -72,69 +106,16 @@ Item {
                 Repeater {
                     model: hiddenModules
 
-                    Rectangle {
+                    ModuleButton {
                         required property Module modelData
-
-                        Layout.preferredWidth: icon.implicitWidth + modulePadding * 2
-                        Layout.fillHeight: true
-
-                        color: mouseAreaHidden.containsMouse ? Theme.hoverBackground : "transparent"
-                        radius: Theme.borderRadius
-
-                        Text {
-                            id: icon
-                            anchors.centerIn: parent
-                            text: modelData.icon
-                            color: Theme.accent
-
-                            font {
-                                family: Theme.fontFamily
-                                pixelSize: Theme.fontSize
-                            }
-                        }
-
-                        MouseArea {
-                            id: mouseAreaHidden
-                            anchors.fill: parent
-                            hoverEnabled: true
-
-                            onPressed: {
-                                Quickshell.execDetached(["bash", "-c", modelData.command])
-                            }
-                        }
+                        moduleData: modelData
                     }
                 }
             }
         }
 
-        Rectangle {
-            Layout.preferredWidth: icon.implicitWidth + modulePadding * 2
-            Layout.fillHeight: true
-
-            color: mouseAreaShutdown.containsMouse ? Theme.hoverBackground : "transparent"
-            radius: Theme.borderRadius
-
-            Text {
-                id: icon
-                anchors.centerIn: parent
-                text: shutdown.icon
-                color: Theme.accent
-
-                font {
-                    family: Theme.fontFamily
-                    pixelSize: Theme.fontSize
-                }
-            }
-
-            MouseArea {
-                id: mouseAreaShutdown
-                anchors.fill: parent
-                hoverEnabled: true
-
-                onPressed: {
-                    Quickshell.execDetached(["bash", "-c", shutdown.command])
-                }
-            }
+        ModuleButton {
+            moduleData: shutdown
         }
     }
 
