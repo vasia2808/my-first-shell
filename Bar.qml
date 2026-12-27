@@ -51,9 +51,14 @@ Variants {
                 right: parent.right
                 top: parent.top
                 bottom: parent.bottom
+                rightMargin: Theme.padding
             }
 
             spacing: 0
+
+            Power {
+                Layout.fillHeight: true
+            }
         }
     }
 }

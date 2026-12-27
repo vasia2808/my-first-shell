@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell.Io
+import Quickshell
 import Quickshell.Services.Mpris
 
 Rectangle {
@@ -86,7 +86,7 @@ Rectangle {
         hoverEnabled: true
         acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.ForwardButton | Qt.BackButton
 
-        onClicked: (mouse) => {
+        onPressed: (mouse) => {
             switch (mouse.button) {
                 case Qt.LeftButton:
                     if (activePlayer.canTogglePlaying) {
@@ -96,7 +96,7 @@ Rectangle {
                     break
 
                 case Qt.RightButton:
-                    rmpc.startDetached()
+                    Quickshell.execDetached(["bash", "-c", "pkill rmpc || alacritty -e rmpc"])
                     break
 
                 case Qt.ForwardButton:
@@ -121,11 +121,6 @@ Rectangle {
             else if (wheel.angleDelta.y < 0 && activePlayer.canGoPrevious)
                 activePlayer.previous()
         }
-    }
-
-    Process {
-        id: rmpc
-        command: ["bash", "-c", "pkill rmpc || alacritty -e rmpc"]
     }
 }
 

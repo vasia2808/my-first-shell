@@ -22,8 +22,8 @@ Item {
                 property var workspace: Hyprland.workspaces.values.find(w => w.id === modelData)
                 property bool empty: !workspace || workspace.toplevels.values.length === 0
 
-                implicitWidth: inner.implicitWidth + workspacePadding * 2
-                implicitHeight: inner.implicitHeight + workspacePadding * 2
+                Layout.preferredWidth: inner.implicitWidth + workspacePadding * 2
+                Layout.preferredHeight: inner.implicitHeight + workspacePadding * 2
 
                 color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
                 radius: implicitWidth / 2
@@ -46,7 +46,7 @@ Item {
                     anchors.fill: parent
                     hoverEnabled: true
 
-                    onClicked: {
+                    onPressed: {
                         Hyprland.dispatch(`hl.dsp.focus({ workspace = "${modelData}" })`)
                     }
                 }

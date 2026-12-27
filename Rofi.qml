@@ -1,5 +1,5 @@
 import QtQuick
-import Quickshell.Io
+import Quickshell
 
 Rectangle {
     implicitWidth: content.implicitWidth + Theme.padding * 2
@@ -23,12 +23,9 @@ Rectangle {
         anchors.fill: parent
         hoverEnabled: true
 
-        onClicked: rofi.startDetached()
-    }
-
-    Process {
-        id: rofi
-        command: ["bash", "-c", "pkill rofi || rofi -show drun -config \"$XDG_CONFIG_HOME/rofi/waybar.rasi\""]
+        onPressed: {
+            Quickshell.execDetached(["bash", "-c", "pkill rofi || rofi -show drun -config \"$XDG_CONFIG_HOME/rofi/waybar.rasi\""])
+        }
     }
 }
 
