@@ -12,12 +12,38 @@ Rectangle {
 
     readonly property int maxLength: 57
 
-    property MprisPlayer activePlayer: [...Mpris.players.values].reverse()[0] ?? null
+    property list<MprisPlayer> players: []
+    readonly property MprisPlayer activePlayer: players[players.length - 1] ?? null
 
     implicitWidth: content.implicitWidth + Theme.padding * 2
     color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
     radius: Theme.borderRadius
     visible: activePlayer !== null
+
+    Instantiator {
+        model: Mpris.players
+
+        Connections {
+            required property MprisPlayer modelData
+            target: modelData
+
+            Component.onCompleted: {
+                players.push(modelData)
+            }
+
+            Component.onDestruction: {
+                const index = players.indexOf(modelData)
+                players.splice(index, 1)
+            }
+
+            function onIsPlayingChanged() {
+                if (modelData !== activePlayer) {
+                    const index = players.indexOf(modelData)
+                    players.push(...players.splice(index, 1))
+                }
+            }
+        }
+    }
 
     RowLayout {
         id: content
@@ -36,7 +62,7 @@ Rectangle {
 
         Text {
             text: {
-                let title = activePlayer?.trackTitle ?? ""
+                let title = activePlayer?.trackTitle || "Unknown Title"
 
                 if (title.length > maxLength) {
                     title = `${title.slice(0, maxLength - 1)}…`
@@ -89,7 +115,7 @@ Rectangle {
             }
         }
 
-        onWheel: wheel => {
+        onWheel: (wheel) => {
             if (wheel.angleDelta.y > 0 && activePlayer.canGoNext)
                 activePlayer.next()
             else if (wheel.angleDelta.y < 0 && activePlayer.canGoPrevious)
