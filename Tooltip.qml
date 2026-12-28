@@ -8,6 +8,11 @@ PopupWindow {
     required property string text
     required property bool wantPopup
 
+    function wrapText(text, maxWidth) {
+        const regex = new RegExp(`(?![^\\n]{1,${maxWidth}}$)([^\\n]{1,${maxWidth}})\\s`, 'g');
+        return text.replace(regex, '$1\n');
+    }
+
     id: root
 
     anchor.window: window
@@ -32,7 +37,7 @@ PopupWindow {
 
         Text {
             color: Theme.foreground
-            text: root.text
+            text: wrapText(root.text, 70)
         }
     }
 
