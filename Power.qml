@@ -1,8 +1,9 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Widgets
 
-Item {
+WrapperMouseArea {
     component Module: QtObject {
         property string icon
         property string command
@@ -30,57 +31,56 @@ Item {
         }
     ]
 
-    component ModuleButton: Rectangle {
-        id: button
-
+    component ModuleButton: WrapperMouseArea {
         required property Module moduleData
 
-        Layout.preferredWidth: icon.implicitWidth + modulePadding * 2
+        id: mouseArea
         Layout.fillHeight: true
+        hoverEnabled: true
 
-        color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
-        radius: Theme.borderRadius
-
-        Text {
-            id: icon
-            anchors.centerIn: parent
-            text: moduleData.icon
-            color: Theme.accent
-
-            font {
-                family: Theme.fontFamily
-                pixelSize: Theme.fontSize
-            }
+        onPressed: {
+            Quickshell.execDetached(["bash", "-c", moduleData.command])
         }
 
-        MouseArea {
-            id: mouseArea
-            anchors.fill: parent
-            hoverEnabled: true
+        WrapperRectangle {
+            id: button
 
-            onPressed: {
-                Quickshell.execDetached(["bash", "-c", moduleData.command])
+            leftMargin: modulePadding
+            rightMargin: modulePadding
+
+            color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
+            radius: Theme.borderRadius
+
+            resizeChild: false
+
+            Text {
+                id: icon
+                text: moduleData.icon
+                color: Theme.accent
+
+                font {
+                    family: Theme.fontFamily
+                    pixelSize: Theme.fontSize
+                }
             }
         }
     }
 
     readonly property int modulePadding: 5
 
-    implicitWidth: content.implicitWidth + (Theme.padding - modulePadding) * 2
+    id: root
+    Layout.fillHeight: true
+    hoverEnabled: true
+
+    leftMargin: Theme.padding - modulePadding
+    rightMargin: Theme.padding - modulePadding
 
     RowLayout {
         id: content
-        
-        anchors {
-            horizontalCenter: parent.horizontalCenter
-            top: parent.top
-            bottom: parent.bottom
-        }
-
         spacing: 0
 
         Item {
-            Layout.preferredWidth: hoverHandler.hovered ? hidden.implicitWidth : 0
+            Layout.preferredWidth: root.containsMouse ? hidden.implicitWidth : 0
             Layout.fillHeight: true
 
             clip: true
@@ -117,10 +117,6 @@ Item {
         ModuleButton {
             moduleData: shutdown
         }
-    }
-
-    HoverHandler {
-        id: hoverHandler
     }
 }
 

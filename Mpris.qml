@@ -4,7 +4,8 @@ import Quickshell
 import Quickshell.Widgets
 import Quickshell.Services.Mpris
 
-Rectangle {
+
+WrapperMouseArea {
     required property QsWindow bar
 
     readonly property var icons: ({
@@ -19,125 +20,126 @@ Rectangle {
     readonly property MprisPlayer activePlayer: players[players.length - 1] ?? null
 
     id: root
-    implicitWidth: content.implicitWidth + Theme.padding * 2
-    color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
-    radius: Theme.borderRadius
-    visible: activePlayer !== null
+    hoverEnabled: true
+    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.ForwardButton | Qt.BackButton
 
-    Instantiator {
-        model: Mpris.players
+    onPressed: (mouse) => {
+        switch (mouse.button) {
+            case Qt.LeftButton:
+                if (activePlayer.canTogglePlaying) {
+                    activePlayer.togglePlaying()
+                }
 
-        Connections {
-            required property MprisPlayer modelData
-            target: modelData
+                break
 
-            Component.onCompleted: {
-                players.push(modelData)
-            }
+            case Qt.RightButton:
+                Quickshell.execDetached(["bash", "-c", "pkill rmpc || alacritty -e rmpc"])
+                break
 
-            Component.onDestruction: {
-                const index = players.indexOf(modelData)
-                players.splice(index, 1)
-            }
+            case Qt.ForwardButton:
+                if (activePlayer.canGoNext) {
+                    activePlayer.next()
+                }
 
-            function onIsPlayingChanged() {
-                if (modelData !== activePlayer) {
+                break
+
+            case Qt.BackButton:
+                if (activePlayer.canGoPrevious) {
+                    activePlayer.previous()
+                }
+
+                break
+        }
+    }
+
+    onWheel: (wheel) => {
+        if (wheel.angleDelta.y > 0 && activePlayer.canGoNext)
+            activePlayer.next()
+        else if (wheel.angleDelta.y < 0 && activePlayer.canGoPrevious)
+            activePlayer.previous()
+    }
+
+    WrapperRectangle {
+        leftMargin: Theme.padding
+        rightMargin: Theme.padding
+
+        color: root.containsMouse ? Theme.hoverBackground : "transparent"
+        radius: Theme.borderRadius
+        visible: activePlayer !== null
+
+        resizeChild: false
+
+        Instantiator {
+            model: Mpris.players
+
+            Connections {
+                required property MprisPlayer modelData
+                target: modelData
+
+                Component.onCompleted: {
+                    players.push(modelData)
+                }
+
+                Component.onDestruction: {
                     const index = players.indexOf(modelData)
-                    players.push(...players.splice(index, 1))
+                    players.splice(index, 1)
+                }
+
+                function onIsPlayingChanged() {
+                    if (modelData !== activePlayer) {
+                        const index = players.indexOf(modelData)
+                        players.push(...players.splice(index, 1))
+                    }
                 }
             }
         }
-    }
 
-    RowLayout {
-        id: content
-        anchors.centerIn: parent
-        spacing: 0
+        RowLayout {
+            id: content
+            spacing: 0
 
-        Text {
-            text: `${icons[activePlayer?.playbackState]} `
-            color: Theme.accent
+            Text {
+                text: `${icons[activePlayer?.playbackState]} `
+                color: Theme.accent
 
-            font {
-                family: Theme.fontFamilyPropo
-                pixelSize: Theme.fontSize
+                font {
+                    family: Theme.fontFamilyPropo
+                    pixelSize: Theme.fontSize
+                }
+            }
+
+            Text {
+                text: {
+                    let title = activePlayer?.trackTitle || "Unknown Title"
+
+                    if (title.length > maxLength) {
+                        title = `${title.slice(0, maxLength - 1)}…`
+                    }
+
+                    return title
+                }
+
+                color: Theme.foreground
+
+                font {
+                    family: Theme.fontFamilyPropo
+                    pixelSize: Theme.fontSize
+                }
             }
         }
 
-        Text {
+        Tooltip {
+            window: bar
+            related: root
+            wantPopup: root.containsMouse && text
+
             text: {
-                let title = activePlayer?.trackTitle || "Unknown Title"
+                const artist = activePlayer?.trackArtist
+                const album = activePlayer?.trackAlbum
+                const separator = artist && album ? " - " : ""
 
-                if (title.length > maxLength) {
-                    title = `${title.slice(0, maxLength - 1)}…`
-                }
-
-                return title
+                return artist + separator + album
             }
-
-            color: Theme.foreground
-
-            font {
-                family: Theme.fontFamilyPropo
-                pixelSize: Theme.fontSize
-            }
-        }
-    }
-
-    Tooltip {
-        window: bar
-        related: root
-        wantPopup: mouseArea.containsMouse && text
-
-        text: {
-            const artist = activePlayer?.trackArtist
-            const album = activePlayer?.trackAlbum
-            const separator = artist && album ? " - " : ""
-
-            return artist + separator + album
-        }
-    }
-
-    MouseArea {
-        id: mouseArea
-        anchors.fill: parent
-        hoverEnabled: true
-        acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.ForwardButton | Qt.BackButton
-
-        onPressed: (mouse) => {
-            switch (mouse.button) {
-                case Qt.LeftButton:
-                    if (activePlayer.canTogglePlaying) {
-                        activePlayer.togglePlaying()
-                    }
-
-                    break
-
-                case Qt.RightButton:
-                    Quickshell.execDetached(["bash", "-c", "pkill rmpc || alacritty -e rmpc"])
-                    break
-
-                case Qt.ForwardButton:
-                    if (activePlayer.canGoNext) {
-                        activePlayer.next()
-                    }
-
-                    break
-
-                case Qt.BackButton:
-                    if (activePlayer.canGoPrevious) {
-                        activePlayer.previous()
-                    }
-
-                    break
-            }
-        }
-
-        onWheel: (wheel) => {
-            if (wheel.angleDelta.y > 0 && activePlayer.canGoNext)
-                activePlayer.next()
-            else if (wheel.angleDelta.y < 0 && activePlayer.canGoPrevious)
-                activePlayer.previous()
         }
     }
 }

@@ -1,30 +1,32 @@
 import QtQuick
 import Quickshell
+import Quickshell.Widgets
 
-Rectangle {
-    implicitWidth: content.implicitWidth + Theme.padding * 2
-    color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
-    radius: Theme.borderRadius
+WrapperMouseArea {
+    id: root
+    hoverEnabled: true
 
-    Text {
-        id: content
-        anchors.centerIn: parent
-        text: ""
-        color: Theme.accent
-
-        font {
-            family: Theme.fontFamily
-            pixelSize: Theme.fontSize
-        }
+    onPressed: {
+        Quickshell.execDetached(["bash", "-c", "pkill rofi || rofi -show drun -config \"$XDG_CONFIG_HOME/rofi/waybar.rasi\""])
     }
 
-    MouseArea {
-        id: mouseArea
-        anchors.fill: parent
-        hoverEnabled: true
+    WrapperRectangle {
+        leftMargin: Theme.padding
+        rightMargin: Theme.padding
 
-        onPressed: {
-            Quickshell.execDetached(["bash", "-c", "pkill rofi || rofi -show drun -config \"$XDG_CONFIG_HOME/rofi/waybar.rasi\""])
+        color: root.containsMouse ? Theme.hoverBackground : "transparent"
+        radius: Theme.borderRadius
+        resizeChild: false
+    
+        Text {
+            id: content
+            text: ""
+            color: Theme.accent
+    
+            font {
+                family: Theme.fontFamily
+                pixelSize: Theme.fontSize
+            }
         }
     }
 }

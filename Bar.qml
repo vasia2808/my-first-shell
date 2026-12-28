@@ -29,13 +29,8 @@ Variants {
 
             spacing: 0
 
-            Rofi {
-                Layout.fillHeight: true
-            }
-
-            Workspaces {
-                Layout.fillHeight: true
-            }
+            Rofi {}
+            Workspaces {}
         }
 
         Mpris {
@@ -58,9 +53,7 @@ Variants {
 
             spacing: 0
 
-            Power {
-                Layout.fillHeight: true
-            }
+            Power {}
         }
     }
 }
