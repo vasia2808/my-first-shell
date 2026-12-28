@@ -6,8 +6,6 @@ import Quickshell.Services.Mpris
 
 
 WrapperMouseArea {
-    required property QsWindow bar
-
     readonly property var icons: ({
         [MprisPlaybackState.Playing]: "",
         [MprisPlaybackState.Paused]: "",
@@ -17,7 +15,20 @@ WrapperMouseArea {
     readonly property int maxLength: 57
 
     property list<MprisPlayer> players: []
+
     readonly property MprisPlayer activePlayer: players[players.length - 1] ?? null
+        function wrapText(text, maxWidth) {
+        const regex = new RegExp(`(?![^\\n]{1,${maxWidth}}$)([^\\n]{1,${maxWidth}})\\s`, 'g');
+        return text.replace(regex, '$1\n');
+    }
+
+    readonly property string tooltipText: {
+        const artist = activePlayer?.trackArtist
+        const album = activePlayer?.trackAlbum
+        const separator = artist && album ? " - " : ""
+
+        return artist + separator + album
+    }
 
     id: root
     hoverEnabled: true
@@ -95,7 +106,6 @@ WrapperMouseArea {
         }
 
         RowLayout {
-            id: content
             spacing: 0
 
             Text {
@@ -127,19 +137,15 @@ WrapperMouseArea {
                 }
             }
         }
+    }
 
-        Tooltip {
-            window: bar
-            related: root
-            wantPopup: root.containsMouse && text
+    Tooltip {
+        related: root
+        wantPopup: root.containsMouse && tooltipText
 
-            text: {
-                const artist = activePlayer?.trackArtist
-                const album = activePlayer?.trackAlbum
-                const separator = artist && album ? " - " : ""
-
-                return artist + separator + album
-            }
+        Text {
+            color: Theme.foreground
+            text: wrapText(tooltipText, 70)
         }
     }
 }

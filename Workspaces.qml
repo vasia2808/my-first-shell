@@ -21,7 +21,6 @@ WrapperMouseArea {
     }
 
     RowLayout {
-        id: content
         anchors.centerIn: parent
         spacing: 0
     
@@ -49,7 +48,6 @@ WrapperMouseArea {
                     resizeChild: false
     
                     Rectangle {
-                        id: inner
                         anchors.centerIn: parent
                         implicitWidth: 14
                         implicitHeight: 14

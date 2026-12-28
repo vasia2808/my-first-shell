@@ -19,7 +19,6 @@ WrapperMouseArea {
         resizeChild: false
     
         Text {
-            id: content
             text: ""
             color: Theme.accent
     

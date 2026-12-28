@@ -6,8 +6,6 @@ Variants {
 
     PanelWindow {
         required property ShellScreen modelData
-
-        id: bar
         screen: modelData
 
         anchors {
@@ -29,13 +27,16 @@ Variants {
 
             spacing: 0
 
-            Rofi {}
-            Workspaces {}
+            Rofi {
+                Layout.fillHeight: true
+            }
+
+            Workspaces {
+                Layout.fillHeight: true
+            }
         }
 
         Mpris {
-            bar: bar
-
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: parent.top
@@ -53,7 +54,13 @@ Variants {
 
             spacing: 0
 
-            Power {}
+            Clock {
+                Layout.fillHeight: true
+            }
+
+            Power {
+                Layout.fillHeight: true
+            }
         }
     }
 }

@@ -3,26 +3,24 @@ import Quickshell
 import Quickshell.Widgets
 
 PopupWindow {
-    required property QsWindow window
     required property Item related
-    required property string text
     required property bool wantPopup
-
-    function wrapText(text, maxWidth) {
-        const regex = new RegExp(`(?![^\\n]{1,${maxWidth}}$)([^\\n]{1,${maxWidth}})\\s`, 'g');
-        return text.replace(regex, '$1\n');
-    }
 
     id: root
 
-    anchor.window: window
-    anchor.rect.x: (related.x + related.width / 2) - implicitWidth / 2
-    anchor.rect.y: related.height + 3
+    anchor {
+        item: related
+        edges: Edges.Bottom
+        gravity: Edges.Bottom
+        margins.bottom: -3
+    }
     
     implicitWidth: box.implicitWidth
     implicitHeight: box.implicitHeight
 
     color: "transparent"
+
+    default property alias content: box.data
 
     WrapperRectangle {
         id: box
@@ -34,11 +32,6 @@ PopupWindow {
 
         radius: Theme.borderRadius
         color: Theme.tooltipBackground
-
-        Text {
-            color: Theme.foreground
-            text: wrapText(root.text, 70)
-        }
     }
 
     onWantPopupChanged: {
