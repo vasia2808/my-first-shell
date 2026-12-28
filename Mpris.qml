@@ -1,9 +1,12 @@
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
+import Quickshell.Widgets
 import Quickshell.Services.Mpris
 
 Rectangle {
+    required property QsWindow bar
+
     readonly property var icons: ({
         [MprisPlaybackState.Playing]: "",
         [MprisPlaybackState.Paused]: "",
@@ -15,6 +18,7 @@ Rectangle {
     property list<MprisPlayer> players: []
     readonly property MprisPlayer activePlayer: players[players.length - 1] ?? null
 
+    id: root
     implicitWidth: content.implicitWidth + Theme.padding * 2
     color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
     radius: Theme.borderRadius
@@ -55,7 +59,7 @@ Rectangle {
             color: Theme.accent
 
             font {
-                family: Theme.fontFamily
+                family: Theme.fontFamilyPropo
                 pixelSize: Theme.fontSize
             }
         }
@@ -74,9 +78,23 @@ Rectangle {
             color: Theme.foreground
 
             font {
-                family: Theme.fontFamily
+                family: Theme.fontFamilyPropo
                 pixelSize: Theme.fontSize
             }
+        }
+    }
+
+    Tooltip {
+        window: bar
+        related: root
+        wantPopup: mouseArea.containsMouse && text
+
+        text: {
+            const artist = activePlayer?.trackArtist
+            const album = activePlayer?.trackAlbum
+            const separator = artist && album ? " - " : ""
+
+            return artist + separator + album
         }
     }
 

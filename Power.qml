@@ -38,7 +38,7 @@ Item {
         Layout.preferredWidth: icon.implicitWidth + modulePadding * 2
         Layout.fillHeight: true
 
-        color: mouseAreaHidden.containsMouse ? Theme.hoverBackground : "transparent"
+        color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
         radius: Theme.borderRadius
 
         Text {
@@ -54,7 +54,7 @@ Item {
         }
 
         MouseArea {
-            id: mouseAreaHidden
+            id: mouseArea
             anchors.fill: parent
             hoverEnabled: true
 

@@ -6,6 +6,8 @@ Variants {
 
     PanelWindow {
         required property ShellScreen modelData
+
+        id: bar
         screen: modelData
 
         anchors {
@@ -13,8 +15,6 @@ Variants {
             left: true
             right: true
         }
-
-        margins.top: 5
 
         implicitHeight: 30
         color: Theme.background
@@ -39,6 +39,8 @@ Variants {
         }
 
         Mpris {
+            bar: bar
+
             anchors {
                 horizontalCenter: parent.horizontalCenter
                 top: parent.top
