@@ -54,6 +54,10 @@ Variants {
 
             spacing: 0
 
+            Warp {
+                Layout.fillHeight: true
+            }
+
             Audio {
                 Layout.fillHeight: true
             }
