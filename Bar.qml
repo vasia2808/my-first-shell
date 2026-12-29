@@ -54,6 +54,10 @@ Variants {
 
             spacing: 0
 
+            KeyboardLayout {
+                Layout.fillHeight: true
+            }
+
             Clock {
                 Layout.fillHeight: true
             }

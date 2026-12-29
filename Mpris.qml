@@ -86,32 +86,29 @@ IconTextButton {
     }
 
     onWheel: (wheel) => {
-        if (wheel.angleDelta.y > 0 && root.activePlayer.canGoNext)
+        if (wheel.angleDelta.y > 0 && root.activePlayer.canGoNext) {
             root.activePlayer.next()
-        else if (wheel.angleDelta.y < 0 && root.activePlayer.canGoPrevious)
+        } else if (wheel.angleDelta.y < 0 && root.activePlayer.canGoPrevious) {
             root.activePlayer.previous()
+        }
     }
 
-    Tooltip {
-        readonly property string text: {
-            const artist = root.activePlayer?.trackArtist
-            const album = root.activePlayer?.trackAlbum
-            const separator = artist && album ? " - " : ""
-
-            return artist + separator + album
-        }
-
+    TextTooltip {
         function wrapText(text, maxWidth) {
             const regex = new RegExp(`(?![^\\n]{1,${maxWidth}}$)([^\\n]{1,${maxWidth}})\\s`, 'g');
             return text.replace(regex, '$1\n');
         }
 
         id: tooltip
+        target: root
         wantPopup: root.containsMouse && text
+        
+        text: {
+            const artist = root.activePlayer?.trackArtist
+            const album = root.activePlayer?.trackAlbum
+            const separator = artist && album ? " - " : ""
 
-        Text {
-            color: Theme.foreground
-            text: tooltip.wrapText(tooltip.text, 70)
+            return wrapText(artist + separator + album, 70)
         }
     }
 }

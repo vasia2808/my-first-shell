@@ -3,13 +3,15 @@ import Quickshell
 import Quickshell.Widgets
 
 PopupWindow {
-    required property bool wantPopup
+    required property Item target
+    property bool wantPopup: target.containsMouse
+
     default property alias content: box.data
 
     id: root
 
     anchor {
-        item: parent
+        item: target
         edges: Edges.Bottom
         gravity: Edges.Bottom
         margins.bottom: -3

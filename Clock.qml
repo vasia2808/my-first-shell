@@ -1,7 +1,4 @@
-import QtQuick
-import QtQuick.Layouts
 import Quickshell
-import Quickshell.Widgets
 
 IconTextButton {
     id: root
@@ -26,14 +23,15 @@ IconTextButton {
     }
 
     onWheel: (wheel) => {
-        if (wheel.angleDelta.y > 0)
+        if (wheel.angleDelta.y > 0) {
             calendar.nextMonth()
-        else if (wheel.angleDelta.y < 0)
+        } else if (wheel.angleDelta.y < 0) {
             calendar.previousMonth()
+        }
     }
 
     Tooltip {
-        wantPopup: root.containsMouse
+        target: root
 
         Calendar {
             id: calendar
