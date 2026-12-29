@@ -54,6 +54,10 @@ Variants {
 
             spacing: 0
 
+            Audio {
+                Layout.fillHeight: true
+            }
+
             Brightness {
                 Layout.fillHeight: true
             }
