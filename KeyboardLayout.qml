@@ -4,6 +4,8 @@ import Quickshell.Io
 import Quickshell.Hyprland
 
 IconTextButton {
+    id: root
+
     readonly property var layouts: ({
         "English (US)": "EN",
         "Russian": "RU",
@@ -16,8 +18,6 @@ IconTextButton {
     function changeLayout(direction) {
         Quickshell.execDetached(["hyprctl", "switchxkblayout", root.mainKeyboard, direction])
     }
-
-    id: root
 
     icon: "󰌌"
     text: layouts[activeLayout] ?? ""

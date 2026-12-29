@@ -3,6 +3,8 @@ import Quickshell
 import Quickshell.Services.Mpris
 
 IconTextButton {
+    id: root
+
     readonly property var icons: ({
         [MprisPlaybackState.Playing]: "",
         [MprisPlaybackState.Paused]: "",
@@ -39,8 +41,6 @@ IconTextButton {
             }
         }
     }
-
-    id: root
 
     icon: root.icons[root.activePlayer?.playbackState] ?? ""
 
@@ -94,12 +94,13 @@ IconTextButton {
     }
 
     TextTooltip {
+        id: tooltip
+
         function wrapText(text, maxWidth) {
             const regex = new RegExp(`(?![^\\n]{1,${maxWidth}}$)([^\\n]{1,${maxWidth}})\\s`, 'g');
             return text.replace(regex, '$1\n');
         }
 
-        id: tooltip
         target: root
         wantPopup: root.containsMouse && text
         

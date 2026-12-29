@@ -1,8 +1,8 @@
 import Quickshell
 
 IconButton {
-    required property string command
     id: root
+    required property string command
 
     onPressed: (mouse) => {
         switch (mouse.button) {

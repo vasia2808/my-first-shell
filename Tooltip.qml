@@ -3,12 +3,12 @@ import Quickshell
 import Quickshell.Widgets
 
 PopupWindow {
+    id: root
+
     required property Item target
     property bool wantPopup: target.containsMouse
 
     default property alias content: box.data
-
-    id: root
 
     anchor {
         item: target

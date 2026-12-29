@@ -3,9 +3,10 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 WrapperMouseArea {
+    id: root
+
     readonly property int modulePadding: 5
 
-    id: root
     Layout.fillHeight: true
     hoverEnabled: true
 

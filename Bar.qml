@@ -54,6 +54,10 @@ Variants {
 
             spacing: 0
 
+            Brightness {
+                Layout.fillHeight: true
+            }
+
             KeyboardLayout {
                 Layout.fillHeight: true
             }

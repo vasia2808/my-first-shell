@@ -1,8 +1,8 @@
 import QtQuick
 
 Tooltip {
-    required property string text
     id: root
+    required property string text
 
     Text {
         text: root.text

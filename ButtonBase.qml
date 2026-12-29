@@ -1,10 +1,11 @@
 import Quickshell.Widgets
 
 WrapperMouseArea {
+    id: root
+
     property int padding: Theme.padding
     default property alias content: box.data
 
-    id: root
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.MiddleButton | Qt.ForwardButton | Qt.BackButton
 

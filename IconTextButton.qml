@@ -2,10 +2,10 @@ import QtQuick
 import QtQuick.Layouts
 
 ButtonBase {
+    id: root
+
     required property string icon
     required property string text
-
-    id: root
 
     RowLayout {
         spacing: 0

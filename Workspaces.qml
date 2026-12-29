@@ -4,10 +4,10 @@ import Quickshell.Widgets
 import Quickshell.Hyprland
 
 WrapperMouseArea {
+    id: root
+
     readonly property var persistentWorkspaces: [ 1, 2, 3, 4, 5, 6 ]
     readonly property int workspacePadding: 5
-
-    id: root
 
     leftMargin: Theme.padding - workspacePadding
     rightMargin: Theme.padding - workspacePadding
@@ -30,12 +30,13 @@ WrapperMouseArea {
             model: [...new Set([...root.persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
     
             WrapperMouseArea {
+                id: mouseArea
+
                 required property int modelData
     
                 property var workspace: Hyprland.workspaces.values.find(w => w.id === modelData)
                 property bool empty: !workspace || workspace.toplevels.values.length === 0
 
-                id: mouseArea
                 hoverEnabled: true
                 resizeChild: false
     
