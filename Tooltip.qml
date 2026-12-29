@@ -3,13 +3,13 @@ import Quickshell
 import Quickshell.Widgets
 
 PopupWindow {
-    required property Item related
     required property bool wantPopup
+    default property alias content: box.data
 
     id: root
 
     anchor {
-        item: related
+        item: parent
         edges: Edges.Bottom
         gravity: Edges.Bottom
         margins.bottom: -3
@@ -19,8 +19,6 @@ PopupWindow {
     implicitHeight: box.implicitHeight
 
     color: "transparent"
-
-    default property alias content: box.data
 
     WrapperRectangle {
         id: box

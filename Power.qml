@@ -1,70 +1,29 @@
 import QtQuick
 import QtQuick.Layouts
-import Quickshell
 import Quickshell.Widgets
 
 WrapperMouseArea {
-    component Module: QtObject {
-        property string icon
-        property string command
-    }
-
-    readonly property Module shutdown: Module {
+    readonly property PowerModuleData shutdown: PowerModuleData {
         icon: ""
         command: "shutdown now"
     }
 
-    readonly property list<Module> hiddenModules: [
-        Module {
+    readonly property list<PowerModuleData> hiddenModules: [
+        PowerModuleData {
             icon: "󰍁"
             command: "loginctl lock-session"
         },
 
-        Module {
+        PowerModuleData {
             icon: ""
             command: "systemctl suspend"
         },
 
-        Module {
+        PowerModuleData {
             icon: ""
             command: "reboot"
         }
     ]
-
-    component ModuleButton: WrapperMouseArea {
-        required property Module moduleData
-
-        id: mouseArea
-        Layout.fillHeight: true
-        hoverEnabled: true
-
-        onPressed: {
-            Quickshell.execDetached(["bash", "-c", moduleData.command])
-        }
-
-        WrapperRectangle {
-            id: button
-
-            leftMargin: modulePadding
-            rightMargin: modulePadding
-
-            color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
-            radius: Theme.borderRadius
-
-            resizeChild: false
-
-            Text {
-                id: icon
-                text: moduleData.icon
-                color: Theme.accent
-
-                font {
-                    family: Theme.fontFamily
-                    pixelSize: Theme.fontSize
-                }
-            }
-        }
-    }
 
     readonly property int modulePadding: 5
 
@@ -76,7 +35,6 @@ WrapperMouseArea {
     rightMargin: Theme.padding - modulePadding
 
     RowLayout {
-        id: content
         spacing: 0
 
         Item {
@@ -106,16 +64,21 @@ WrapperMouseArea {
                 Repeater {
                     model: hiddenModules
 
-                    ModuleButton {
-                        required property Module modelData
-                        moduleData: modelData
+                    PowerButton {
+                        required property PowerModuleData modelData
+
+                        data: modelData
+                        padding: root.modulePadding
+                        Layout.fillHeight: true
                     }
                 }
             }
         }
 
-        ModuleButton {
-            moduleData: shutdown
+        PowerButton {
+            data: root.shutdown
+            padding: root.modulePadding
+            Layout.fillHeight: true
         }
     }
 }

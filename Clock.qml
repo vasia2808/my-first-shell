@@ -3,10 +3,11 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Widgets
 
-WrapperMouseArea {
+IconTextButton {
     id: root
-    hoverEnabled: true
-    acceptedButtons: Qt.LeftButton | Qt.RightButton | Qt.ForwardButton | Qt.BackButton
+
+    icon: "󰥔"
+    text: Qt.formatTime(clock.date, "hh:mm")
 
     onPressed: (mouse) => {
         switch (mouse.button) {
@@ -31,41 +32,7 @@ WrapperMouseArea {
             calendar.previousMonth()
     }
 
-
-    WrapperRectangle {
-        leftMargin: Theme.padding
-        rightMargin: Theme.padding
-
-        color: root.containsMouse ? Theme.hoverBackground : "transparent"
-        radius: Theme.borderRadius
-    
-        RowLayout {
-            spacing: 0
-
-            Text {
-                text: "󰥔 "
-                color: Theme.accent
-    
-                font {
-                    family: Theme.fontFamilyPropo
-                    pixelSize: Theme.fontSize
-                }
-            }
-
-            Text {
-                text: Qt.formatTime(clock.date, "hh:mm")
-                color: Theme.foreground
-    
-                font {
-                    family: Theme.fontFamilyPropo
-                    pixelSize: Theme.fontSize
-                }
-            }
-        }
-    }
-
     Tooltip {
-        related: root
         wantPopup: root.containsMouse
 
         Calendar {

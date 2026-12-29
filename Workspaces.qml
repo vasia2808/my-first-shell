@@ -7,6 +7,8 @@ WrapperMouseArea {
     readonly property var persistentWorkspaces: [ 1, 2, 3, 4, 5, 6 ]
     readonly property int workspacePadding: 5
 
+    id: root
+
     leftMargin: Theme.padding - workspacePadding
     rightMargin: Theme.padding - workspacePadding
 
@@ -25,7 +27,7 @@ WrapperMouseArea {
         spacing: 0
     
         Repeater {
-            model: [...new Set([...persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
+            model: [...new Set([...root.persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
     
             WrapperMouseArea {
                 required property int modelData
@@ -42,7 +44,7 @@ WrapperMouseArea {
                 }
 
                 WrapperRectangle {
-                    margin: workspacePadding
+                    margin: root.workspacePadding
                     color: mouseArea.containsMouse ? Theme.hoverBackground : "transparent"
                     radius: width / 2
                     resizeChild: false
