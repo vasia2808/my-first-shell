@@ -3,28 +3,6 @@ import QtQuick.Layouts
 import Quickshell.Widgets
 
 WrapperMouseArea {
-    readonly property PowerModuleData shutdown: PowerModuleData {
-        icon: ""
-        command: "shutdown now"
-    }
-
-    readonly property list<PowerModuleData> hiddenModules: [
-        PowerModuleData {
-            icon: "󰍁"
-            command: "loginctl lock-session"
-        },
-
-        PowerModuleData {
-            icon: ""
-            command: "systemctl suspend"
-        },
-
-        PowerModuleData {
-            icon: ""
-            command: "reboot"
-        }
-    ]
-
     readonly property int modulePadding: 5
 
     id: root
@@ -61,22 +39,36 @@ WrapperMouseArea {
 
                 spacing: 0
 
-                Repeater {
-                    model: hiddenModules
+                PowerButton {
+                    icon: "󰍁"
+                    command: "loginctl lock-session"
 
-                    PowerButton {
-                        required property PowerModuleData modelData
+                    padding: root.modulePadding
+                    Layout.fillHeight: true
+                }
 
-                        data: modelData
-                        padding: root.modulePadding
-                        Layout.fillHeight: true
-                    }
+                PowerButton {
+                    icon: ""
+                    command: "systemctl suspend"
+
+                    padding: root.modulePadding
+                    Layout.fillHeight: true
+                }
+
+                PowerButton {
+                    icon: ""
+                    command: "reboot"
+
+                    padding: root.modulePadding
+                    Layout.fillHeight: true
                 }
             }
         }
 
         PowerButton {
-            data: root.shutdown
+            icon: ""
+            command: "shutdown now"
+
             padding: root.modulePadding
             Layout.fillHeight: true
         }

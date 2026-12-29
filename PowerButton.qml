@@ -1,13 +1,13 @@
 import Quickshell
 
 IconButton {
-    required property PowerModuleData data
-    icon: data.icon
+    required property string command
+    id: root
 
     onPressed: (mouse) => {
         switch (mouse.button) {
             case Qt.LeftButton:
-                Quickshell.execDetached(["sh", "-c", data.command])
+                Quickshell.execDetached(["sh", "-c", root.command])
                 break
         }
     }

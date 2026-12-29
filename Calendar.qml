@@ -4,7 +4,7 @@ import Quickshell.Widgets
 
 ColumnLayout {
     property date date: new Date()
-    property date monthDate: resetMonth()
+    property date monthDate: date
 
     readonly property int year: monthDate.getFullYear()
     readonly property int month: monthDate.getMonth()
