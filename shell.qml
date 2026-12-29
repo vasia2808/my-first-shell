@@ -1,3 +1,4 @@
+//@ pragma NativeTextRendering
 import Quickshell
 
 Scope {
