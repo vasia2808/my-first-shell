@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import Quickshell
 import Quickshell.Widgets
 import Quickshell.Hyprland
 
@@ -27,7 +28,9 @@ WrapperMouseArea {
         spacing: 0
     
         Repeater {
-            model: [...new Set([...root.persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
+            model: ScriptModel {
+                values: [...new Set([...root.persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
+            }
     
             WrapperMouseArea {
                 id: mouseArea

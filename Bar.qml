@@ -54,6 +54,10 @@ Variants {
 
             spacing: 0
 
+            Tray {
+                Layout.fillHeight: true
+            }
+
             Warp {
                 Layout.fillHeight: true
             }

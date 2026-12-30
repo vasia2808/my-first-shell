@@ -102,7 +102,6 @@ IconTextButton {
         }
 
         target: root
-        wantPopup: root.containsMouse && text
         
         text: {
             const artist = root.activePlayer?.trackArtist
