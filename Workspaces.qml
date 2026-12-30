@@ -9,6 +9,7 @@ WrapperMouseArea {
 
     readonly property var persistentWorkspaces: [ 1, 2, 3, 4, 5, 6 ]
     readonly property int workspacePadding: 5
+    readonly property int workspaceSize: 14
 
     leftMargin: Theme.padding - workspacePadding
     rightMargin: Theme.padding - workspacePadding
@@ -29,7 +30,7 @@ WrapperMouseArea {
     
         Repeater {
             model: ScriptModel {
-                values: [...new Set([...root.persistentWorkspaces, ...Hyprland.workspaces.values.map(w => w.id)])]
+                values: [...new Set([...root.persistentWorkspaces, ...Hyprland.workspaces.values.map((w) => w.id).filter((w) => w > 0)])]
             }
     
             WrapperMouseArea {
@@ -37,7 +38,7 @@ WrapperMouseArea {
 
                 required property int modelData
     
-                property var workspace: Hyprland.workspaces.values.find(w => w.id === modelData)
+                property var workspace: Hyprland.workspaces.values.find((w) => w.id === modelData)
                 property bool empty: !workspace || workspace.toplevels.values.length === 0
 
                 hoverEnabled: true
@@ -55,14 +56,17 @@ WrapperMouseArea {
     
                     Rectangle {
                         anchors.centerIn: parent
-                        implicitWidth: 14
-                        implicitHeight: 14
+                        implicitWidth: workspaceSize
+                        implicitHeight: workspaceSize
                         
                         color: workspace?.active ? (empty ? Theme.emptyWorkspace : Theme.foreground) : "transparent"
                         radius: width / 2
     
-                        border.color: empty ? Theme.emptyWorkspace : Theme.foreground
-                        border.width: 2
+                        border {
+                            color: empty ? Theme.emptyWorkspace : Theme.foreground
+                            width: 1.8
+                            pixelAligned: false
+                        }
                     }
                 }
             }
