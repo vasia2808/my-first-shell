@@ -1,3 +1,4 @@
+import Quickshell
 import Quickshell.Services.Mpris
 
 IconTextButton {
