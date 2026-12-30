@@ -60,11 +60,11 @@ IconTextButton {
     }
 
     onWheel: (wheel) => {
-        if (wheel.angleDelta.y > 0) {
-            root.changeLayout("next")
-        } else if (wheel.angleDelta.y < 0) {
-            root.changeLayout("prev")
+        if (wheel.angleDelta.y === 0) {
+            return
         }
+
+        root.changeLayout(wheel.angleDelta.y > 0 ? "next" : "prev")
     }
 
     TextTooltip {

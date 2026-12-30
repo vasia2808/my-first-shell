@@ -12,10 +12,10 @@ IconTextButton {
     readonly property bool muted: sink?.audio.muted ?? false
 
     function changeSink(direction=1) {
-        const current = sinks.indexOf(sink)
-        const next = (current + direction + sinks.length) % sinks.length
+        const current = root.sinks.indexOf(sink)
+        const next = (current + direction + root.sinks.length) % root.sinks.length
 
-        Pipewire.preferredDefaultAudioSink = sinks[next]
+        Pipewire.preferredDefaultAudioSink = root.sinks[next]
     }
 
     PwObjectTracker {

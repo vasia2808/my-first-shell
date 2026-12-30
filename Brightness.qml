@@ -71,7 +71,7 @@ IconTextButton {
 
     onWheel: (wheel) => {
         if (wheel.angleDelta.y !== 0) {
-            root.changeBy(wheel.angleDelta.y > 0 ? 1 : -1, root.step);
+            root.changeBy(wheel.angleDelta.y / 120, root.step);
         }
     }
 

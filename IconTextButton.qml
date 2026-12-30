@@ -8,7 +8,7 @@ ButtonBase {
     required property string text
 
     RowLayout {
-        spacing: 0
+        spacing: -4
 
         Text {
             text: `${root.icon} `

@@ -15,11 +15,11 @@ WrapperMouseArea {
     resizeChild: false
 
     onWheel: wheel => {
-        if (wheel.angleDelta.y > 0) {
-            Hyprland.dispatch("hl.dsp.focus({ workspace = \"e+1\" })")
-        } else if (wheel.angleDelta.y < 0 ) {
-            Hyprland.dispatch("hl.dsp.focus({ workspace = \"e-1\" })")
+        if (wheel.angleDelta.y === 0) {
+            return
         }
+
+        Hyprland.dispatch(`hl.dsp.focus({ workspace = "e+${wheel.angleDelta.y / 120}" })`)
     }
 
     RowLayout {
