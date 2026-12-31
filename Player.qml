@@ -56,12 +56,6 @@ IconTextButton {
 
     TextTooltip {
         id: tooltip
-
-        function wrapText(text, maxWidth) {
-            const regex = new RegExp(`(?![^\\n]{1,${maxWidth}}$)([^\\n]{1,${maxWidth}})\\s`, 'g');
-            return text.replace(regex, '$1\n');
-        }
-
         target: root
         
         text: {
@@ -69,7 +63,7 @@ IconTextButton {
             const album = MprisService.activePlayer?.trackAlbum
             const separator = artist && album ? " - " : ""
 
-            return wrapText(artist + separator + album, 70)
+            return artist + separator + album
         }
     }
 }
