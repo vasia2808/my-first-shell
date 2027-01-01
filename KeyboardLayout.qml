@@ -12,15 +12,14 @@ IconTextButton {
         "Ukrainian": "UA"
     })
 
-    property string mainKeyboard: ""
-    property string activeLayout: ""
+    property string activeLayout: Object.keys(layouts)[0]
 
     function changeLayout(direction) {
-        Quickshell.execDetached(["hyprctl", "switchxkblayout", root.mainKeyboard, direction])
+        Quickshell.execDetached(["hyprctl", "switchxkblayout", "current", direction])
     }
 
     icon: "󰌌"
-    text: layouts[activeLayout] ?? ""
+    text: layouts[activeLayout] ?? activeLayout
 
     Connections {
         target: Hyprland
@@ -29,11 +28,7 @@ IconTextButton {
             switch (event.name) {
                 case "activelayout":
                     const [keyboard, layout] = event.parse(2)
-
-                    if (keyboard === mainKeyboard) {
-                        activeLayout = layout
-                    }
-
+                    activeLayout = layout
                     break
             }
         }
@@ -70,24 +65,6 @@ IconTextButton {
     TextTooltip {
         target: root
         text: root.activeLayout
-    }
-
-    Process {
-        command: ["hyprctl", "-j", "devices"]
-        running: true
-
-        stdout: StdioCollector {
-            onStreamFinished: {
-                const parsed = JSON.parse(text)
-                const keyboards = parsed.keyboards ?? []
-                const mainKeyboard = keyboards.find((k) => k.main)
-
-                if (mainKeyboard) {
-                    root.mainKeyboard = mainKeyboard.name
-                    root.activeLayout = mainKeyboard.active_keymap
-                }
-            }
-        }
     }
 }
 
