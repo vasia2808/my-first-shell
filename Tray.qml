@@ -42,15 +42,11 @@ WrapperItem {
                     leftMargin: itemPadding
                     rightMargin: itemPadding
 
-                    Image {
+                    resizeChild: false
+
+                    IconImage {
                         source: modelData.icon
-
-                        sourceSize {
-                            width: itemSize
-                            height: itemSize
-                        }
-
-                        fillMode: Image.PreserveAspectFit
+                        implicitSize: itemSize
                     }
                 }
 
